@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    
+    <!-- Home / Main Hub -->
+    <url>
+        <loc>https://www.argentinagateway.org</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+
+    <!-- RIGI & Investment Overview -->
+    <url>
+        <loc>https://www.argentinagateway.org/rigi.html</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- Knowledge Centre & Operational Guides -->
+    <url>
+        <loc>https://www.argentinagateway.org/knowledge.html</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/argentina-tax-guide.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/foreign-investment-law.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/how-to-open-a-company.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/currency.html</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/labor-costs.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/free-trade-agreements.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/import-export-guide.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/visa-guide.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Focus Sectors -->
+    <url>
+        <loc>https://www.argentinagateway.org/oil-gas.html</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/lithium.html</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/copper.html</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Platform Core Intelligence & Products -->
+    <url>
+        <loc>https://www.argentinagateway.org/outlook.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <!-- Argentina Investment Snapshot: Argentina vs. Brazil, Chile, Mexico, Colombia, Peru -->
+    <url>
+        <loc>https://www.argentinagateway.org/snapshot.html</loc>
+        <lastmod>2026-10-16</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/radar.html</loc>
+        <changefreq>daily</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.argentinagateway.org/network.html</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- Methodolgy & About -->
+    <url>
+        <loc>https://www.argentinagateway.org/methodology.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Commercial & Legal -->
+    <url>
+        <loc>https://www.argentinagateway.org/about.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+ <!-- Reports -->
+ <url>
+        <loc>https://www.argentinagateway.org/reports/AG-Outlook-2026-10-EN.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+ <url>
+        <loc>https://www.argentinagateway.org/reports/AG-Outlook-2026-10-ES.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://www.argentinagateway.org/reports/AG-Outlook-2026-09-EN.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+ <url>
+        <loc>https://www.argentinagateway.org/reports/AG-Outlook-2026-09-ES.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+
+    <url>
+        <loc>https://www.argentinagateway.org/reports/AG-Outlook-2026-08-EN.html</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+<url>
+        <loc>https://www.argentinagateway.org/reports/AG-Outlook-2026-07-EN.html</loc>
+       <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+
+</urlset>

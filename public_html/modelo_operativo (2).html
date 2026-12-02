@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argentina Gateway · Modelo Operativo, Modelo de Negocio y Go-to-Market (Septiembre 2026)</title>
+<meta name="description" content="Modelo Operativo, Modelo de Negocio y Go-to-Market de Argentina Gateway (Septiembre 2026). Plataforma independiente de Market & Procurement Intelligence, constituida como Association loi 1901: cómo se relacionan Outlook, Tracker y Network.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Shared Master Stylesheet & Script -->
+<link rel="stylesheet" href="style.css">
+<script src="shared.js" defer></script>
+
+<style>
+/* Base Theme Tokens & Layout Rules matching about (8).html aesthetic */
+:root {
+  --navy: #0d1b2e;
+  --navy-light: #162a45;
+  --navy-surface: #122238;
+  --gold: #c9973a;
+  --gold-dark: #a37628;
+  --ink: #0d1b2e;
+  --ink2: #2c3e55;
+  --ink3: #4a5d78;
+  --bg-light: #f8f9fa;
+  --bg-card: #ffffff;
+  --border-light: rgba(13, 27, 46, 0.08);
+  --border-gold: rgba(201, 151, 58, 0.35);
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --shadow-sm: 0 2px 8px rgba(13, 27, 46, 0.05);
+  --shadow-md: 0 8px 24px rgba(13, 27, 46, 0.08);
+  --shadow-lg: 0 16px 32px rgba(13, 27, 46, 0.12);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--bg-light);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* Breadcrumbs */
+.bc {
+  background: var(--navy);
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.bc-inner {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.bc-inner a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.bc-inner a:hover {
+  color: var(--gold);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Hero Section */
+.hero {
+  background: var(--navy);
+  color: #fff;
+  padding: 64px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(201, 151, 58, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.hero-title em {
+  color: var(--gold);
+  font-style: normal;
+}
+.hero-sub {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--navy);
+  padding: 12px 28px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(201, 151, 58, 0.35);
+}
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201, 151, 58, 0.05);
+}
+.hero-panel {
+  background: var(--navy-surface);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.hero-stat {
+  border-left: 2px solid var(--gold);
+  padding-left: 14px;
+}
+.hero-stat-val {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+}
+.hero-stat-lbl {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Sticky Subnav Bar */
+.sticky-subnav {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(13, 27, 46, 0.95);
+  border-bottom: 1px solid var(--border-gold);
+  backdrop-filter: blur(8px);
+  padding: 12px 0;
+}
+.subnav-flex {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.subnav-link {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.05);
+}
+.subnav-link:hover, .subnav-link.active {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* Section Common Styling */
+.section {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.section-dark {
+  background: var(--navy);
+  color: #fff;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.section-dark .eyebrow {
+  color: var(--gold);
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  color: var(--navy);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.section-dark .section-title {
+  color: #fff;
+}
+.section-lead {
+  font-size: 16px;
+  color: var(--ink3);
+  max-width: 820px;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+.section-dark .section-lead {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Card Grids & Generic Elements */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 24px;
+}
+.card-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-gold);
+}
+.section-dark .card {
+  background: var(--navy-surface);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.section-dark .card:hover {
+  border-color: var(--border-gold);
+}
+.card-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold-dark);
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: block;
+}
+.section-dark .card-num {
+  color: var(--gold);
+}
+.card h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--navy);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.section-dark .card h3 {
+  color: #fff;
+}
+.card p {
+  font-size: 14.5px;
+  color: var(--ink2);
+  line-height: 1.6;
+}
+.section-dark .card p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+.badge-gold {
+  background: rgba(201, 151, 58, 0.15);
+  color: var(--gold-dark);
+}
+.section-dark .badge-gold {
+  background: rgba(201, 151, 58, 0.2);
+  color: var(--gold);
+}
+.badge-blue {
+  background: rgba(13, 27, 46, 0.08);
+  color: var(--navy);
+}
+
+/* Custom Interactive Explorer Tabs */
+.tab-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 10px 20px;
+  border: 1px solid var(--border-light);
+  background: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink2);
+  transition: all 0.2s ease;
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.tab-content {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Tables Styling */
+.custom-table-container {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  margin-top: 24px;
+}
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.custom-table th {
+  background: var(--navy);
+  color: #fff;
+  padding: 16px 20px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+.custom-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--ink2);
+}
+.custom-table tr:last-child td {
+  border-bottom: none;
+}
+.custom-table tr:nth-child(even) {
+  background: rgba(248, 249, 250, 0.6);
+}
+
+/* Interactive Calculator Box */
+.calc-card {
+  background: #fff;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+/* CTA Box */
+.cta-box {
+  background: linear-gradient(135deg, var(--navy), var(--navy-surface));
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  text-align: center;
+  color: #fff;
+  margin-top: 40px;
+  box-shadow: var(--shadow-lg);
+}
+.cta-box h3 {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .card-grid-2 { grid-template-columns: 1fr; }
+  .calc-card { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Dynamic Header Placeholder (Injected via shared.js) -->
+<div id="nav-placeholder"></div>
+
+<!-- Noscript Fallback Header for SEO & accessibility -->
+<noscript>
+  <header style="background:#0d1b2e; color:#fff; padding:16px 0; border-bottom:1px solid #c9973a;">
+    <div class="container" style="display:flex; justify-between; align-items:center;">
+      <a href="index.html" style="color:#fff; text-decoration:none; font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:700;">Argentina Gateway</a>
+      <nav style="display:flex; gap:16px;">
+        <a href="index.html" style="color:#fff; text-decoration:none; font-size:14px;">Inicio</a>
+        <a href="about.html" style="color:#fff; text-decoration:none; font-size:14px;">Acerca de</a>
+        <a href="founders_brief.html" style="color:#fff; text-decoration:none; font-size:14px;">Founder Brief</a>
+        <a href="modelo_operativo.html" style="color:#c9973a; text-decoration:none; font-size:14px; font-weight:600;">Modelo Operativo</a>
+      </nav>
+    </div>
+  </header>
+</noscript>
+
+<!-- Breadcrumb Navigation -->
+<div class="bc">
+  <div class="bc-inner">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <span style="color: var(--gold);">Modelo Operativo, Negocio & Go-to-Market</span>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <div class="hero-eyebrow">Argentina Gateway · Septiembre 2026</div>
+      <h1 class="hero-title">Modelo Operativo, Modelo de Negocio y <em>Go-to-Market</em></h1>
+      <p class="hero-sub">
+        Argentina Gateway es una plataforma independiente de Market & Procurement Intelligence para empresas internacionales y locales que hacen negocios en Argentina, constituida como Association loi 1901 en Francia. Este documento explica cómo funciona y cómo se relacionan Outlook, Tracker, Network (incluido en Tracker Premium) y, como extensión futura, Export.
+      </p>
+      <div class="hero-btns">
+        <a href="#capas" class="btn-primary">Explorar los Productos →</a>
+        <a href="#founding" class="btn-ghost">Suscripción Founding Subscriber</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="hero-stat">
+        <div class="hero-stat-val">1 Institución</div>
+        <div class="hero-stat-lbl">Association loi 1901 (Francia)</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">3 Productos</div>
+        <div class="hero-stat-lbl">Outlook, Tracker & Network (en Premium) · Export, extensión futura</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">3 Clientes</div>
+        <div class="hero-stat-lbl">Próximo Hito Founding Subscriber</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">Sin equity</div>
+        <div class="hero-stat-lbl">Sin accionistas · gobernanza y responsabilidades definidas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky Navigation Bar -->
+<div class="sticky-subnav">
+  <div class="container subnav-flex">
+    <a href="#sec1" class="subnav-link active">1. ¿Qué es AG?</a>
+    <a href="#sec2" class="subnav-link">2. Arquitectura</a>
+    <a href="#capas" class="subnav-link">3. Los Productos</a>
+    <a href="#sec4" class="subnav-link">4. Tracker & Señales</a>
+    <a href="#sec7" class="subnav-link">5. AG Export (extensión futura)</a>
+    <a href="#founding" class="subnav-link">6. Founding Subscribers</a>
+    <a href="#sec9" class="subnav-link">7. Tracker Premium & Network</a>
+    <a href="#sec11" class="subnav-link">8. Modelo de Negocio</a>
+    <a href="#gobernanza" class="subnav-link">9. Gobernanza & Founders</a>
+    <a href="#sec15" class="subnav-link">10. Roadmap & Hitos</a>
+  </div>
+</div>
+
+<main id="main-content">
+  <!-- SECCIÓN 1: ¿Qué es Argentina Gateway? -->
+  <section class="section" id="sec1">
+    <div class="container">
+      <div class="eyebrow">Sección 1 · Definición y Posicionamiento</div>
+      <h2 class="section-title">¿Qué es Argentina Gateway?</h2>
+      <p class="section-lead">
+        Argentina Gateway es una plataforma independiente de <strong>Market & Procurement Intelligence</strong> para empresas internacionales y locales que hacen negocios en Argentina. Institucionalmente es una organización francesa sin ánimo de lucro (<strong>Association loi 1901</strong>): un centro independiente de cooperación económica.
+      </p>
+
+      <div class="card-grid card-grid-2" style="margin-bottom: 32px;">
+        <div class="card">
+          <span class="badge badge-gold">El Propósito Central</span>
+          <h3 style="margin-top:12px;">De la información fragmentada a la inteligencia verificable</h3>
+          <p>
+            Convertir información pública fragmentada sobre proyectos de inversión en inteligencia comercial verificable y anticipatoria. La mayoría de las bases de proyectos terminan en el proyecto; AG lo sigue aguas abajo hasta los packages, las necesidades, los compradores, los proveedores y el timing.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-gold">Qué compra el cliente</span>
+          <h3 style="margin-top:12px;">Visibilidad más temprana de la demanda comercial emergente</h3>
+          <p>
+            AG no vende información por sí misma: ayuda a identificar señales comerciales antes, entender a qué pueden conducir y determinar dónde puede surgir una acción relevante. No elimina la incertidumbre: la hace visible, estructurada y accionable.
+          </p>
+        </div>
+      </div>
+
+      <div style="background: var(--navy); color: #fff; padding: 22px 28px; border-radius: var(--radius-md); text-align: center; font-family: var(--font-serif); font-size: 21px; border: 1px solid var(--border-gold); margin-bottom:16px;">
+        <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold); letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;">Modelo comercial</div>
+        Proyecto <span style="color:var(--gold);">→</span> Package <span style="color:var(--gold);">→</span> Necesidad <span style="color:var(--gold);">→</span> Comprador <span style="color:var(--gold);">→</span> Proveedor <span style="color:var(--gold);">→</span> Timing
+      </div>
+
+      <div style="background: var(--navy); color: #fff; padding: 22px 28px; border-radius: var(--radius-md); text-align: center; font-family: var(--font-serif); font-size: 19px; border: 1px solid var(--border-gold);">
+        <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold); letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;">Cadena de valor</div>
+        Información <span style="color:var(--gold);">→</span> Conocimiento <span style="color:var(--gold);">→</span> Cambio <span style="color:var(--gold);">→</span> Señal <span style="color:var(--gold);">→</span> Oportunidad <span style="color:var(--gold);">→</span> Acción
+        <div style="font-family:var(--font-sans); font-size:13px; color:rgba(255,255,255,0.72); margin-top:10px;">AG no fabrica oportunidades: identifica las señales que pueden precederlas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: Arquitectura institucional -->
+  <section class="section section-dark" id="sec2">
+    <div class="container">
+      <div class="eyebrow">Sección 2 · Arquitectura Institucional</div>
+      <h2 class="section-title">Una Institución, Una Misión</h2>
+      <p class="section-lead">
+        Argentina Gateway opera como una única Association loi 1901. Esta es su arquitectura.
+      </p>
+
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <span class="badge badge-gold">Misión</span>
+          <h3 style="margin-top:12px;">Investigación y Cooperación Económica</h3>
+          <p>
+            Investigación independiente, metodología, publicaciones y cooperación institucional en energía, minería e infraestructura de Argentina.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-gold">Productos</span>
+          <h3 style="margin-top:12px;">Outlook · Tracker · Network</h3>
+          <p>
+            <strong>Outlook:</strong> ¿qué cambió? &nbsp;·&nbsp; <strong>Tracker:</strong> ¿qué puede pasar después? &nbsp;·&nbsp; <strong>Network</strong> (incluido en Tracker Premium): ¿a quién debo acercarme? &nbsp;·&nbsp; <strong>Export</strong> (extensión futura, Fase 2): ¿dónde puede vender una empresa argentina?
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-gold">Motor comercial</span>
+          <h3 style="margin-top:12px;">Suscripciones de Tracker</h3>
+          <p>
+            Los ingresos recurrentes de AG Tracker, incluido Tracker Premium con AG Network, sostienen la misión de la institución. AG Export se suma en Fase 2, tras la tracción de Tracker.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-gold">Capa institucional y de red</span>
+          <h3 style="margin-top:12px;">Outlook + Network</h3>
+          <p>
+            Construyen reputación, audiencia y relaciones. Outlook es público; Network se entrega dentro de Tracker Premium. Son la puerta de entrada institucional a empresas, organismos y decision-makers.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:24px; display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px;">
+        <div style="background:rgba(255,255,255,0.05); padding:20px 24px; border-radius:var(--radius-sm); border-left:3px solid var(--gold); font-size:13.5px; color:rgba(255,255,255,0.85);">
+          <strong style="color:var(--gold);">Francia</strong><br>Base institucional.
+        </div>
+        <div style="background:rgba(255,255,255,0.05); padding:20px 24px; border-radius:var(--radius-sm); border-left:3px solid var(--gold); font-size:13.5px; color:rgba(255,255,255,0.85);">
+          <strong style="color:var(--gold);">Argentina</strong><br>Campo de investigación y actividad económica.
+        </div>
+        <div style="background:rgba(255,255,255,0.05); padding:20px 24px; border-radius:var(--radius-sm); border-left:3px solid var(--gold); font-size:13.5px; color:rgba(255,255,255,0.85);">
+          <strong style="color:var(--gold);">Empresas internacionales y locales</strong><br>Audiencia comercial de Tracker.
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; background: rgba(255, 255, 255, 0.05); padding: 20px 24px; border-radius: var(--radius-sm); border-left: 3px solid var(--gold); font-size: 13.5px; color: rgba(255, 255, 255, 0.8);">
+        <strong>Sin accionistas ni equity:</strong> Argentina Gateway no tiene accionistas ni titularidad de capital. Como Association loi 1901 francesa, sus founders participan a través de la gobernanza y de responsabilidades definidas, no mediante la propiedad de la organización.
+      </div>
+
+      <div style="margin-top: 16px; background: rgba(255, 255, 255, 0.05); padding: 20px 24px; border-radius: var(--radius-sm); border-left: 3px solid var(--gold); font-size: 13.5px; color: rgba(255, 255, 255, 0.8);">
+        <strong>Principio de Independencia:</strong> AG Outlook se elabora y publica con independencia editorial respecto de la actividad comercial. Ningún suscriptor, cliente o founder condiciona su contenido.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: Los 3 Productos (Interactive Explorer) -->
+  <section class="section" id="capas">
+    <div class="container">
+      <div class="eyebrow">Sección 3 · Arquitectura de Producto</div>
+      <h2 class="section-title">Tres Productos sobre una Misma Infraestructura</h2>
+      <p class="section-lead">
+        Interactúa con las pestañas para conocer la pregunta clave, el rol y el esquema de cada producto. Los tres comparten la misma infraestructura de inteligencia: Knowledge Center + Metodología + Evidencia + Memoria Histórica + Network.
+      </p>
+
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchLayer('outlook')">1. AG Outlook™</button>
+        <button class="tab-btn" onclick="switchLayer('tracker')">2. AG Tracker™</button>
+        <button class="tab-btn" onclick="switchLayer('premium')">3. Tracker Premium · Network</button>
+        <button class="tab-btn" onclick="switchLayer('export')">4. AG Export™ (Fase 2)</button>
+      </div>
+
+      <div id="layer-display" class="tab-content">
+        <!-- Content dynamic via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: AG Tracker & Metodología -->
+  <section class="section" id="sec4" style="background: rgba(13, 27, 46, 0.02);">
+    <div class="container">
+      <div class="eyebrow">Sección 4 · Inteligencia Accionable</div>
+      <h2 class="section-title">AG Tracker™ y Matriz de Señales Comerciales</h2>
+      <p class="section-lead">
+        AG Tracker (Project & Procurement Intelligence) conecta los cambios de un proyecto con sus posibles consecuencias comerciales: qué puede comprarse, quién puede comprarlo, a quién y cuándo. Transforma la información general de AG Outlook en seguimiento detallado de proyectos, para identificar señales tempranas antes de que sean evidentes para el mercado.
+      </p>
+
+      <h3 style="font-family: var(--font-serif); font-size: 24px; color: var(--navy); margin-bottom: 16px;">Explorador de Señales de Decisión</h3>
+
+      <div class="card-grid" style="margin-bottom: 32px;">
+        <div class="card" style="cursor:pointer;" onclick="showSignal('inversion')">
+          <span class="badge badge-gold">Señal de Inversión</span>
+          <h3 style="font-size:18px; margin-top:8px;">Aprobación RIGI / FID</h3>
+          <p style="font-size:13px;">Anticipa disponibilidad de fondos y cierre financiero del proyecto.</p>
+        </div>
+        <div class="card" style="cursor:pointer;" onclick="showSignal('desarrollo')">
+          <span class="badge badge-gold">Señal de Desarrollo</span>
+          <h3 style="font-size:18px; margin-top:8px;">Permisos & Ingeniería</h3>
+          <p style="font-size:13px;">Anticipa autorización ambiental e inicio físico de obra.</p>
+        </div>
+        <div class="card" style="cursor:pointer;" onclick="showSignal('comercial')">
+          <span class="badge badge-gold">Señal Comercial</span>
+          <h3 style="font-size:18px; margin-top:8px;">Selección de EPC</h3>
+          <p style="font-size:13px;">Anticipa el contratista principal asignado para compras.</p>
+        </div>
+        <div class="card" style="cursor:pointer;" onclick="showSignal('procurement')">
+          <span class="badge badge-gold">Señal de Procurement</span>
+          <h3 style="font-size:18px; margin-top:8px;">Licitaciones / RFQs</h3>
+          <p style="font-size:13px;">Anticipa apertura de pliegos y solicitudes de oferta.</p>
+        </div>
+      </div>
+
+      <div id="signal-detail" style="background:#fff; padding:24px; border-radius:var(--radius-md); border-left:4px solid var(--navy); box-shadow:var(--shadow-sm);">
+        <h4 id="signal-title" style="font-family:var(--font-serif); font-size:20px; color:var(--navy); margin-bottom:8px;">Selecciona una señal arriba para inspeccionar su impacto comercial</h4>
+        <p id="signal-desc" style="font-size:14px; color:var(--ink2);">AG Tracker monitorea de forma continua estas tipologías de señales combinando inteligencia estructurada pública e inteligencia de campo verificada.</p>
+      </div>
+
+      <div style="margin-top: 48px;">
+        <h3 style="font-family: var(--font-serif); font-size: 26px; color: var(--navy); margin-bottom: 16px;">Datos, Conocimiento e Inteligencia</h3>
+        <div class="card-grid" style="margin-bottom:20px;">
+          <div class="card"><span class="badge badge-gold">Datos</span><p style="margin-top:10px;">Información hallada en fuentes externas.</p></div>
+          <div class="card"><span class="badge badge-gold">Conocimiento</span><p style="margin-top:10px;">Información estructurada, relacionada e histórica, respaldada por evidencia.</p></div>
+          <div class="card"><span class="badge badge-gold">Inteligencia</span><p style="margin-top:10px;">Interpretación de los cambios relevantes según la metodología de AG, la evidencia y el contexto del cliente.</p></div>
+        </div>
+        <div style="background:#fff; padding:24px; border-radius:var(--radius-md); border-left:4px solid var(--gold); box-shadow:var(--shadow-sm); font-size:14.5px; color:var(--ink2); line-height:1.7;">
+          Así AG pasa de «encontramos un nuevo anuncio» a: «este cambio puede activar este package, generando una posible necesidad de estas capacidades, con estos compradores y proveedores, en esta ventana de tiempo estimada, respaldado por esta evidencia y este nivel de confianza».
+        </div>
+      </div>
+
+      <div style="margin-top: 48px;">
+        <h3 style="font-family: var(--font-serif); font-size: 26px; color: var(--navy); margin-bottom: 16px;">Niveles de Confianza y Verificación</h3>
+        <p style="font-size: 15px; color: var(--ink2); margin-bottom: 24px;">
+          Para evitar una falsa sensación de precisión, AG Tracker diferencia explícitamente el grado de verificación de cada dato entregado al cliente. Cada conclusión lleva su evidencia, su fuente y su nivel de confianza: Evidencia → Procedencia → Verificación → Confianza.
+        </p>
+
+        <div class="custom-table-container">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Nivel de Confianza</th>
+                <th>Definición Técnica</th>
+                <th>Criterio de Evidencia Exigido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge" style="background:#e8f5e9; color:#2e7d32;">Confirmado</span></td>
+                <td>Información respaldada por fuente oficial o documentación directa.</td>
+                <td>Boletín Oficial, RIGI aprobado, documento de empresa o confirmación bilateral.</td>
+              </tr>
+              <tr>
+                <td><span class="badge" style="background:#fff3e0; color:#e65100;">Indicio Sólido</span></td>
+                <td>Respaldada por varias señales creíbles pero sin confirmación formal.</td>
+                <td>Declaraciones de ejecutivos EPC, fuentes cruzadas en terreno o presentaciones a inversores.</td>
+              </tr>
+              <tr>
+                <td><span class="badge" style="background:#ffebee; color:#c62828;">No Confirmado</span></td>
+                <td>Información potencialmente relevante que requiere verificación adicional.</td>
+                <td>Rumor de mercado o informe periodístico sin segunda fuente independiente.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: AG Export (Fase 2) -->
+  <section class="section" id="sec7">
+    <div class="container">
+      <div class="eyebrow">Sección 5 · La Dirección Inversa (Argentina → Global) · Fase 2</div>
+      <h2 class="section-title">AG Export™ — Extensión Futura (Fase 2)</h2>
+      <p class="section-lead">
+        Responde a la pregunta de las empresas argentinas: <em>¿Dónde hay demanda internacional calificada para lo que podemos producir y exportar?</em> Dirigido exclusivamente a empresas argentinas de energía, LNG y minería. Es una extensión futura de la misma arquitectura de inteligencia: reutilizaría el Knowledge Center, la metodología y la infraestructura tecnológica, sumando una capa de datos comerciales específica de exportación. Lo ofrecerá Argentina Gateway (Association loi 1901) una vez que AG Tracker haya ganado tracción; no forma parte del posicionamiento central actual ni del lanzamiento actual.
+      </p>
+
+      <div style="margin-bottom: 32px;">
+        <h3 style="font-family: var(--font-serif); font-size: 22px; color: var(--navy); margin-bottom: 16px;">Los 5 Obstáculos de la Empresa Argentina para Exportar</h3>
+        <div class="card-grid">
+          <div class="card">
+            <span class="card-num">01</span>
+            <h3>Demanda Fragmentada</h3>
+            <p>Saber que "hay demanda" no equivale a conocer el proyecto puntual que necesita su equipo.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">02</span>
+            <h3>Comprador Difícil</h3>
+            <p>Desconocimiento de quién dentro del EPC toma la decisión concreta de homologación.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">03</span>
+            <h3>Timing Incorrecto</h3>
+            <p>Llegar cuando los pliegos o precalificaciones ya están cerrados por el comprador.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">04</span>
+            <h3>Credibilidad</h3>
+            <p>Dificultad para presentar certificaciones y referencias en formatos que exige el mercado internacional.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">05</span>
+            <h3>Costo Prospección</h3>
+            <p>Altos costos de viajes y ferias con resultados inciertos para PyMEs industriales.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corredores Prioritarios Interactive Cards -->
+      <h3 style="font-family: var(--font-serif); font-size: 22px; color: var(--navy); margin-bottom: 16px;">Corredores Prioritarios de Exportación (a validar en Fase 2)</h3>
+      <div class="card-grid">
+        <div class="card" style="border-top:3px solid var(--gold);">
+          <h3>Europa</h3>
+          <p style="font-family:var(--font-mono); font-size:13px; color:var(--navy); font-weight:600;">Alemania · Francia · Italia · España · Países Bajos · Suiza</p>
+          <p style="font-size:13.5px; margin-top:8px;">Foco en componentes industriales, minería de litio y requerimientos de energía limpia.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--gold);">
+          <h3>Américas</h3>
+          <p style="font-family:var(--font-mono); font-size:13px; color:var(--navy); font-weight:600;">Estados Unidos · Canadá · Brasil · Chile</p>
+          <p style="font-size:13.5px; margin-top:8px;">Foco en servicios de ingeniería, equipamiento Oil & Gas y proveedores mineros trasandinos.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--gold);">
+          <h3>Asia</h3>
+          <p style="font-family:var(--font-mono); font-size:13px; color:var(--navy); font-weight:600;">China · Japón · Corea del Sur · India</p>
+          <p style="font-size:13.5px; margin-top:8px;">Demandantes de insumos estratégicos y contrapartes para Joint Ventures de largo plazo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: Pricing & Founding Subscribers -->
+  <section class="section section-dark" id="founding">
+    <div class="container">
+      <div class="eyebrow">Sección 6 · Suscripción Founding Subscriber</div>
+      <h2 class="section-title">Condiciones de Lanzamiento AG Tracker™</h2>
+      <p class="section-lead">
+        Durante los primeros 90 días desde el lanzamiento, organizaciones seleccionadas pueden incorporarse como <strong>Founding Subscribers</strong> con tarifas preferenciales protegidas.
+      </p>
+
+      <div class="calc-card">
+        <div>
+          <h3 style="font-family:var(--font-serif); font-size:26px; color:var(--navy); margin-bottom:12px;">Selector de Perfil de Cliente</h3>
+          <p style="font-size:14px; color:var(--ink2); margin-bottom:20px;">Selecciona tu perfil institucional para calcular la propuesta de valor y tarifa trimestral:</p>
+
+          <label style="font-size:13px; font-weight:600; color:var(--navy); display:block; margin-bottom:6px;">Perfil Institucional:</label>
+          <select id="pricing-profile" onchange="calculatePricing()" style="width:100%; padding:10px; border:1px solid var(--border-light); border-radius:var(--radius-sm); font-size:14px; margin-bottom:20px;">
+            <option value="fabricantes">Fabricante de Equipos / Contratista EPC</option>
+            <option value="inversores">Fondo / Inversor Institucional / Asignador de Capital</option>
+            <option value="eca">Agencia de Crédito a la Exportación (ECA) / Cámara</option>
+          </select>
+
+          <div style="font-size:13px; color:var(--ink3);">
+            ✓ Acceso a la base de datos AG Intelligence Database.<br>
+            ✓ Reportes trimestrales estructurados + alertas tempranas.<br>
+            ✓ Garantía de tarifa congelada permanente post-lanzamiento.<br>
+            ✓ Tracker Premium suma AG Network (ver Sección 7).
+          </div>
+        </div>
+
+        <div style="background:var(--navy); padding:24px; border-radius:var(--radius-md); color:#fff; display:flex; flex-direction:column; justify-content:center;">
+          <div style="font-family:var(--font-mono); font-size:12px; color:var(--gold); text-transform:uppercase;">Inversión Founding Subscriber</div>
+          <div id="pricing-val" style="font-family:var(--font-serif); font-size:38px; font-weight:700; color:#fff; margin:8px 0;">€1.500 – €3.000</div>
+          <div id="pricing-period" style="font-size:13px; color:rgba(255,255,255,0.7);">por trimestre (Facturado por Argentina Gateway, Association loi 1901)</div>
+          <a href="#contacto" class="btn-primary" style="margin-top:20px; text-align:center; justify-content:center;">Solicitar Acceso Privado →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6: AG Network -->
+  <section class="section" id="sec9">
+    <div class="container">
+      <div class="eyebrow">Sección 7 · Access & Engagement</div>
+      <h2 class="section-title">Tracker Premium y AG Network™</h2>
+      <p class="section-lead">
+        AG Network (Market Engagement Intelligence) identifica y contextualiza las empresas, compradores, sponsors, EPC, contratistas, proveedores, decision-makers e instituciones relevantes para actuar sobre la inteligencia. <strong>Forma parte de AG Tracker Premium</strong> y responde a la pregunta <em>¿a quién debo acercarme?</em>
+      </p>
+
+      <div class="card-grid">
+        <div class="card">
+          <span class="badge badge-gold">Demanda</span>
+          <h3 style="margin-top:10px;">Compradores y Sponsors</h3>
+          <p>Quién puede comprar y quién decide: owners, sponsors, EPC/EPCM y equipos de procurement.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-gold">Oferta</span>
+          <h3 style="margin-top:10px;">Contratistas y Proveedores</h3>
+          <p>Quién puede proveer: contratistas, proveedores y actores locales relevantes para cada package.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-gold">Contexto</span>
+          <h3 style="margin-top:10px;">Decision-Makers e Instituciones</h3>
+          <p>Contexto de cada relación: rol, influencia y momento relevante para actuar.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:32px; background:rgba(201,151,58,0.08); border:1px solid var(--border-gold); padding:28px; border-radius:var(--radius-md);">
+        <h3 style="font-family:var(--font-serif); font-size:22px; color:var(--navy); margin-bottom:8px;">Incluido en Tracker Premium</h3>
+        <p style="font-size:14.5px; color:var(--ink2); margin-bottom:0;">
+          AG Tracker Premium combina el seguimiento de proyectos de AG Tracker con la capa de <strong>AG Network</strong>. Su resultado son relaciones relevantes y contexto de engagement: AG identifica y contextualiza a los actores, y el engagement comercial ocurre fuera de la plataforma. Se contrata como suscripción a través de <strong>Argentina Gateway (Association loi 1901)</strong>. El detalle de lo incluido y su tarifa se definirá para el lanzamiento de Tracker Premium. La independencia editorial de AG Outlook se preserva mediante el Principio de Independencia descrito en la Sección 2.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 7: Modelo de Negocio, Embudo Comercial & Perfiles -->
+  <section class="section" id="sec11" style="background:rgba(13,27,46,0.02);">
+    <div class="container">
+      <div class="eyebrow">Sección 8 · Sistema Comercial Integrado</div>
+      <h2 class="section-title">Embudo Comercial y Perfiles de Cliente</h2>
+      <p class="section-lead">
+        Las capas funcionan como un único sistema dentro de la Association. Outlook y la red institucional construyen audiencia y relaciones; Tracker, incluido Tracker Premium con Network, las convierte en ingresos recurrentes. Tracker es utilizado por empresas internacionales y locales que hacen negocios en Argentina; AG Export se suma en Fase 2.
+      </p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:40px;">
+        <div style="background:var(--navy); color:#fff; padding:20px; border-radius:var(--radius-sm); text-align:center;">
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold);">ETAPA 1</div>
+          <div style="font-family:var(--font-serif); font-size:18px; font-weight:600; margin:6px 0;">Conciencia</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.7);">AG Outlook · LinkedIn</div>
+        </div>
+        <div style="background:var(--navy); color:#fff; padding:20px; border-radius:var(--radius-sm); text-align:center;">
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold);">ETAPA 2</div>
+          <div style="font-family:var(--font-serif); font-size:18px; font-weight:600; margin:6px 0;">Relación</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.7);">Briefings · red institucional</div>
+        </div>
+        <div style="background:var(--navy); color:#fff; padding:20px; border-radius:var(--radius-sm); text-align:center;">
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold);">ETAPA 3</div>
+          <div style="font-family:var(--font-serif); font-size:18px; font-weight:600; margin:6px 0;">Cualificación</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.7);">Muestras Tracker</div>
+        </div>
+        <div style="background:var(--gold); color:var(--navy); padding:20px; border-radius:var(--radius-sm); text-align:center; font-weight:600;">
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--navy);">ETAPA 4</div>
+          <div style="font-family:var(--font-serif); font-size:18px; font-weight:700; margin:6px 0;">Conversión</div>
+          <div style="font-size:12px;">Suscripción Tracker</div>
+        </div>
+        <div style="background:var(--navy); color:#fff; padding:20px; border-radius:var(--radius-sm); text-align:center;">
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold);">ETAPA 5</div>
+          <div style="font-family:var(--font-serif); font-size:18px; font-weight:600; margin:6px 0;">Expansión</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.7);">Tracker Premium · Research Específico</div>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--font-serif); font-size:24px; color:var(--navy); margin-bottom:16px;">Perfiles Prioritarios y Triggers de Compra</h3>
+      <div class="custom-table-container">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Perfil de Cliente</th>
+              <th>Organizaciones Tipo</th>
+              <th>Trigger Comercial de Compra</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Asignadores de Capital</strong></td>
+              <td>Fondos soberanos, NOCs, mineras globales, inversores institucionales.</td>
+              <td>Evaluación de Joint Venture, adquisición, proyecto RIGI o financiación.</td>
+            </tr>
+            <tr>
+              <td><strong>2. EPCs y Contratistas</strong></td>
+              <td>Constructoras e ingenierías industriales, internacionales y locales.</td>
+              <td>Precalificación abierta, adjudicación de obra o selección de proveedores.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Fabricantes de Equipos</strong></td>
+              <td>Proveedores especializados de tecnología y maquinaria, internacionales y locales.</td>
+              <td>Proyecto en fase de procurement sin proveedor asignado.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Agencias de Crédito (ECAs)</strong></td>
+              <td>ECAs, agencias de promoción, cámaras empresariales.</td>
+              <td>Solicitud de empresas clientes sobre riesgo y oportunidades RIGI en Argentina.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 8: Gobernanza y Founders -->
+  <section class="section section-dark" id="gobernanza">
+    <div class="container">
+      <div class="eyebrow">Sección 9 · Gobernanza & Founders</div>
+      <h2 class="section-title">Cómo Participan los Founders</h2>
+      <p class="section-lead">
+        Los founders participan a través de la gobernanza y de responsabilidades definidas. No se unen para ejecutar el plan de otro: se unen para construir una nueva institución y ser responsables de un área definida de su desarrollo.
+      </p>
+
+      <div class="card-grid card-grid-2" style="margin-bottom:32px;">
+        <div class="card">
+          <span class="badge badge-gold">Áreas de responsabilidad</span>
+          <h3 style="margin-top:12px;">Cuatro funciones, más Export en Fase 2</h3>
+          <p>
+            <strong>Desarrollo Comercial</strong> (Tracker) · <strong>Red Institucional</strong> (Outlook y Network, este último en Tracker Premium) · <strong>Research y Metodología</strong> · <strong>Tecnología y Producto</strong> (AG Intelligence Database). AG Export (Fase 2) sumará una quinta función.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-gold">Significado de “ownership”</span>
+          <h3 style="margin-top:12px;">De la función, no del capital</h3>
+          <p>
+            “Responsabilidad plena” significa autoridad y rendición de cuentas sobre una función definida. No implica equity ni participación en la propiedad de la Association.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--font-serif); font-size:22px; color:#fff; margin-bottom:16px;">Tres formas posibles de compensación</h3>
+      <div class="card-grid">
+        <div class="card">
+          <span class="card-num">FORMA 1</span>
+          <h3>Rol de Founder y remuneración mensual</h3>
+          <p>Un rol definido, con responsabilidades por escrito y una remuneración mensual acordada.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">FORMA 2</span>
+          <h3>Remuneración adicional por hitos</h3>
+          <p>Cuando corresponda, remuneración adicional ligada a hitos definidos de antemano.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">FORMA 3</span>
+          <h3>Participación futura, condicional</h3>
+          <p>Solo si se crea más adelante una entidad comercial separada y los términos se acuerdan formalmente.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; background: rgba(255, 255, 255, 0.05); padding: 20px 24px; border-radius: var(--radius-sm); border-left: 3px solid var(--gold); font-size: 13.5px; color: rgba(255, 255, 255, 0.8);">
+        <strong>Sin promesa de equity hoy.</strong> Los términos se acuerdan por escrito con cada Founder y dependen de los estatutos y de los órganos de gobierno de la Association. Más detalle en el <a href="founders_brief.html" style="color:var(--gold);">Founder Brief</a>.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 9: Hoja de Ruta & Hitos de Validación -->
+  <section class="section" id="sec15">
+    <div class="container">
+      <div class="eyebrow">Sección 10 · Ejecución Disciplinada</div>
+      <h2 class="section-title">Hoja de Ruta a 24 Meses y Hitos de Validación</h2>
+      <p class="section-lead">
+        Priorizamos la evidencia de demanda real antes de realizar inversiones significativas en escalamiento tecnológico o distribución.
+      </p>
+
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchTimeline('hitos')">5 Hitos de Validación</button>
+        <button class="tab-btn" onclick="switchTimeline('timeline')">Roadmap 0 a 24 Meses</button>
+      </div>
+
+      <div id="timeline-display" class="tab-content">
+        <!-- Dynamic Content via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 10: Posicionamiento Central & Call to Action -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="eyebrow">Sección 11 · Síntesis Estratégica</div>
+      <h2 class="section-title">Posicionamiento Central de Argentina Gateway</h2>
+
+      <div style="text-align:center; max-width:820px; margin:0 auto 32px;">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--gold); letter-spacing:.1em; text-transform:uppercase; margin-bottom:12px;">Independent Market & Procurement Intelligence</div>
+        <p style="font-size:18px; color:rgba(255,255,255,0.9); line-height:1.7;">
+          Argentina Gateway es una plataforma independiente de Market & Procurement Intelligence para empresas internacionales y locales que hacen negocios en Argentina. Convierte información pública fragmentada sobre proyectos de inversión en inteligencia comercial verificable y anticipatoria, conectando proyectos con packages, necesidades, compradores, proveedores y timing.
+        </p>
+        <div style="font-family:var(--font-serif); font-size:26px; color:var(--gold); margin:24px 0 6px; line-height:1.4;">
+          Know What Changes. Anticipate What Comes Next.
+        </div>
+        <p style="font-size:15px; color:rgba(255,255,255,0.7); margin:0;">From Projects to Commercial Signals.</p>
+      </div>
+
+      <div class="card-grid" style="margin-bottom:40px;">
+        <div class="card">
+          <span class="badge badge-gold">Qué no es</span>
+          <h3 style="margin-top:12px;">Argentina Gateway no es…</h3>
+          <p>Una base de datos de proyectos, una plataforma de noticias, un directorio empresarial genérico, un informe de consultoría ni un envoltorio de agentes de IA.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-gold">Defensibilidad</span>
+          <h3 style="margin-top:12px;">La inteligencia acumulada</h3>
+          <p>Memoria Histórica, Metodología, disciplina de Verificación, Network y Workflow. La tecnología lo habilita, pero no es el foso en sí.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-gold">Principio tecnológico</span>
+          <h3 style="margin-top:12px;">Automatizamos el proceso, no la inteligencia</h3>
+          <p>La tecnología vuelve el proceso más rápido, sistemático, escalable y auditable. La tecnología no es el producto.</p>
+        </div>
+      </div>
+
+      <div class="cta-box" id="contacto">
+        <h3>Súmate como Founding Subscriber</h3>
+        <p style="max-width: 650px; margin: 0 auto 24px; color: rgba(255, 255, 255, 0.85); font-size: 15px;">
+          Reserva una sesión informativa privada con nuestro equipo ejecutivo para evaluar el acceso a la base de datos AG Intelligence Database.
+        </p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="mailto:cesar.kuberek@argentinagateway.org" class="btn-primary" style="padding: 14px 32px; font-size: 15px;">Contactar Equipo Comercial →</a>
+          <a href="founders_brief.html" class="btn-ghost" style="padding: 14px 32px; font-size: 15px;">Ver Brief de Founder</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Dynamic Footer Placeholder (Injected via shared.js) -->
+<div id="footer-placeholder"></div>
+
+<!-- Noscript Fallback Footer -->
+<noscript>
+  <footer style="background:#0a1524; color:rgba(255,255,255,0.6); padding:32px 0; text-align:center; font-size:13px; border-top:1px solid #162a45;">
+    <div class="container">
+      <p>© 2026 Argentina Gateway (Association loi 1901, Francia). Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</noscript>
+
+<script>
+// Tab Layer Switcher Data & Logic
+const layerData = {
+  outlook: {
+    title: 'AG Outlook™ — Market Intelligence',
+    question: '¿Qué cambió?',
+    entity: 'Capa institucional · Reputación y audiencia',
+    price: 'Acceso Público / Gratuito',
+    desc: 'Monitorea e interpreta los cambios que dan forma al entorno de inversión de Argentina. Publicación mensual de la Association enfocada en el régimen RIGI y el entorno macro/regulatorio de energía, minería e infraestructura, basada en fuentes públicas primarias con procesamiento asistido por IA y revisión humana estricta. Resultado: conciencia, contexto y comprensión del mercado. Se elabora con independencia editorial respecto de la actividad comercial.'
+  },
+  tracker: {
+    title: 'AG Tracker™ — Project & Procurement Intelligence',
+    question: '¿Qué puede pasar después?',
+    entity: 'Motor comercial · Suscripciones',
+    price: '€1.500 – €5.000 / trimestre · facturado por Argentina Gateway (Association loi 1901)',
+    desc: 'Conecta los cambios de un proyecto con sus posibles consecuencias comerciales: qué puede comprarse, quién puede comprarlo, a quién y cuándo. Resultado: señales anticipatorias, inteligencia de procurement y posibles oportunidades comerciales, para actuar antes de que sean evidentes en el mercado público. Sus suscripciones son el motor comercial de la institución.'
+  },
+  premium: {
+    title: 'AG Tracker Premium — Tracker con AG Network (Market Engagement Intelligence)',
+    question: '¿Qué puede pasar después? y ¿a quién debo acercarme?',
+    entity: 'Motor comercial · Suscripciones',
+    price: 'Por definir · incluye AG Network · facturado por Argentina Gateway (Association loi 1901)',
+    desc: 'Suma al seguimiento de AG Tracker la capa de AG Network: identifica y contextualiza las empresas, compradores, sponsors, EPC, contratistas, proveedores, decision-makers e instituciones relevantes para actuar sobre la inteligencia. Resultado: relaciones relevantes y contexto de engagement. El engagement comercial ocurre fuera de la plataforma.'
+  },
+  export: {
+    title: 'AG Export™ — Extensión Futura (Fase 2)',
+    question: '¿Dónde puede vender mi empresa argentina? (Argentina → Global)',
+    entity: 'Fase 2 · Extensión de la misma arquitectura',
+    price: 'Por definir · se lanza cuando AG Tracker gane tracción',
+    desc: 'Extensión futura potencial de la misma arquitectura de inteligencia, para ayudar a proveedores argentinos a identificar demanda internacional relevante. Reutilizaría el Knowledge Center, la metodología y la infraestructura tecnológica, sumando una capa de datos comerciales específica de exportación. Dirigido exclusivamente a empresas argentinas de energía, LNG y minería. No forma parte del posicionamiento central actual.'
+  }
+};
+
+function switchLayer(key) {
+  const buttons = document.querySelectorAll('#capas .tab-btn');
+  buttons.forEach(btn => btn.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  const data = layerData[key];
+  const container = document.getElementById('layer-display');
+  
+  container.innerHTML = `
+    <div style="display:flex; justify-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+      <span class="badge badge-gold" style="font-size:12px;">Pregunta Clave: ${data.question}</span>
+      <span class="badge badge-blue" style="font-size:12px;">Rol: ${data.entity}</span>
+    </div>
+    <h3 style="font-family:var(--font-serif); font-size:26px; color:var(--navy); margin-bottom:12px;">${data.title}</h3>
+    <p style="font-size:15px; color:var(--ink2); line-height:1.7; margin-bottom:20px;">${data.desc}</p>
+    <div style="font-family:var(--font-mono); font-size:13.5px; color:var(--gold-dark); font-weight:600;">Esquema Monetario: ${data.price}</div>
+  `;
+}
+
+// Initial Call
+switchLayer('outlook');
+
+// Signal Inspector Logic
+const signalData = {
+  inversion: {
+    title: 'Señal de Inversión: Aprobación RIGI / FID / Financiación',
+    desc: 'Indica la activación financiera real del proyecto. Anticipa contrataciones de servicios legales, financieros y consultoría ambiental preliminar.'
+  },
+  desarrollo: {
+    title: 'Señal de Desarrollo: Permisos Ambientales / Ingeniería BÁSICA',
+    desc: 'Anticipa la fase de movimiento de suelos, infraestructura de acceso y preparación para llamado a contratistas principales.'
+  },
+  comercial: {
+    title: 'Señal Comercial: Selección de Contratista EPC',
+    desc: 'Momento crítico: El contratista principal toma el control del paquete de compras. Es la ventana para fabricantes de componentes e insumos.'
+  },
+  procurement: {
+    title: 'Señal de Procurement: Precalificación / RFQs de Equipos',
+    desc: 'Llamados directos a licitación de equipamiento crítico (turbinas, transformadores, celdas de flotación mineras).'
+  }
+};
+
+function showSignal(key) {
+  const data = signalData[key];
+  document.getElementById('signal-title').innerText = data.title;
+  document.getElementById('signal-desc').innerText = data.desc;
+}
+
+// Pricing Calculator Logic
+function calculatePricing() {
+  const val = document.getElementById('pricing-profile').value;
+  const pricingVal = document.getElementById('pricing-val');
+  const pricingPeriod = document.getElementById('pricing-period');
+
+  if (val === 'fabricantes') {
+    pricingVal.innerText = '€1.500 – €3.000';
+    pricingPeriod.innerText = 'por trimestre (Founding Subscriber · Fabricantes)';
+  } else if (val === 'inversores') {
+    pricingVal.innerText = '€5.000+';
+    pricingPeriod.innerText = 'por trimestre (Founding Subscriber · Inversores)';
+  } else {
+    pricingVal.innerText = 'Acuerdo Institucional';
+    pricingPeriod.innerText = 'Convenio de acceso sectorial / Cámara';
+  }
+}
+
+// Timeline Switcher Logic
+function switchTimeline(type) {
+  const buttons = document.querySelectorAll('#sec15 .tab-btn');
+  buttons.forEach(btn => btn.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  const display = document.getElementById('timeline-display');
+
+  if (type === 'hitos') {
+    display.innerHTML = `
+      <h3 style="font-family:var(--font-serif); font-size:22px; color:var(--navy); margin-bottom:16px;">5 Hitos de Validación Secuencial</h3>
+      <ul style="line-height:1.8; color:var(--ink2); font-size:14.5px; padding-left:20px;">
+        <li><strong>Hito 1 — Validación Comercial:</strong> Conseguir 3 suscriptores pagos de AG Tracker en al menos 2 perfiles de cliente distintos.</li>
+        <li><strong>Hito 2 — Validación de Producto:</strong> Demostrar utilidad directa del reporte en decisiones de compra tomadas por clientes.</li>
+        <li><strong>Hito 3 — Validación de Inteligencia:</strong> Conseguir al menos 1 caso verificable de alerta anticipada antes de ser pública.</li>
+        <li><strong>Hito 4 — Repetibilidad y tracción:</strong> Renovaciones de Founding Subscribers que sumen al menos US$30.000 en ingresos acumulados, equivalentes a unas 18 renovaciones trimestrales a €1.500, 9 a €3.000 o 6 a €5.000 (EUR/USD 1,15). Es el criterio de tracción que habilita AG Export™ (Fase 2).</li>
+        <li><strong>Hito 5 — Escala:</strong> Evaluación de inversión en automatización y expansión a nuevos niveles tras validar la demanda.</li>
+      </ul>
+    `;
+  } else {
+    display.innerHTML = `
+      <h3 style="font-family:var(--font-serif); font-size:22px; color:var(--navy); margin-bottom:16px;">Roadmap Operativo (24 Meses)</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px;">
+        <div style="background:var(--bg-light); padding:16px; border-radius:var(--radius-sm); border-left:3px solid var(--navy);">
+          <strong style="color:var(--navy);">0–3 Meses: Validar</strong>
+          <p style="font-size:13px; color:var(--ink2); margin-top:6px;">3 clientes pagos, metodología inicial, primeras señales verificadas.</p>
+        </div>
+        <div style="background:var(--bg-light); padding:16px; border-radius:var(--radius-sm); border-left:3px solid var(--navy);">
+          <strong style="color:var(--navy);">3–6 Meses: Probar</strong>
+          <p style="font-size:13px; color:var(--ink2); margin-top:6px;">5–10 clientes, renovaciones confirmadas, metodología estabilizada.</p>
+        </div>
+        <div style="background:var(--bg-light); padding:16px; border-radius:var(--radius-sm); border-left:3px solid var(--navy);">
+          <strong style="color:var(--navy);">6–12 Meses: Construir</strong>
+          <p style="font-size:13px; color:var(--ink2); margin-top:6px;">Automatización de scraping, mayor cobertura de proyectos y alertas.</p>
+        </div>
+        <div style="background:var(--bg-light); padding:16px; border-radius:var(--radius-sm); border-left:3px solid var(--gold);">
+          <strong style="color:var(--navy);">12–24 Meses: Escalar</strong>
+          <p style="font-size:13px; color:var(--ink2); margin-top:6px;">Expansión sectorial completa y nuevos niveles de suscripción.</p>
+        </div>
+        <div style="background:var(--bg-light); padding:16px; border-radius:var(--radius-sm); border-left:3px solid var(--gold);">
+          <strong style="color:var(--navy);">Fase 2: AG Export™</strong>
+          <p style="font-size:13px; color:var(--ink2); margin-top:6px;">Se lanza una vez que AG Tracker gane tracción. Alcance, pricing y calendario por definir. No incluido en este roadmap.</p>
+        </div>
+      </div>
+    `;
+  }
+}
+
+// Initial Timeline load
+switchTimeline('hitos');
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# Argentina Gateway
+
+> Independent strategic market intelligence on Argentina for companies selling, sourcing, investing and operating in energy, mining and infrastructure. Facts are separated from analysis (FACT / AG ANALYSIS / AG VIEW) and every figure cites its source.
+
+## Data and comparisons
+
+- [Argentina Investment Snapshot](https://www.argentinagateway.org/snapshot.html): Argentina vs. Brazil, Chile, Mexico, Colombia and Peru on real GDP growth, inflation, EMBI sovereign spread, M2, reserves, public debt, fiscal and current-account balances and FDI. IMF WEO and World Bank WDI (monthly refresh), JP Morgan EMBI (daily).
+
+## Monthly outlook
+
+- [AG Outlook](https://www.argentinagateway.org/outlook.html): monthly Argentina investment outlook and archive.
+- [Argentina Investment Outlook, October 2026 (EN)](https://www.argentinagateway.org/reports/AG-Outlook-2026-10-EN.html)
+- [Argentina Investment Outlook, October 2026 (ES)](https://www.argentinagateway.org/reports/AG-Outlook-2026-10-ES.html)
+
+## Investment framework and guides
+
+- [RIGI](https://www.argentinagateway.org/rigi.html): Large Investment Incentive Regime and approved projects.
+- [Currency and FX](https://www.argentinagateway.org/currency.html)
+- [Foreign investment law](https://www.argentinagateway.org/foreign-investment-law.html)
+- [Tax guide](https://www.argentinagateway.org/argentina-tax-guide.html)
+- [How to open a company](https://www.argentinagateway.org/how-to-open-a-company.html)
+- [Labor costs](https://www.argentinagateway.org/labor-costs.html)
+- [Import and export guide](https://www.argentinagateway.org/import-export-guide.html)
+- [Free trade agreements](https://www.argentinagateway.org/free-trade-agreements.html)
+- [Visa guide](https://www.argentinagateway.org/visa-guide.html)
+
+## Sectors
+
+- [Oil and gas](https://www.argentinagateway.org/oil-gas.html)
+- [Lithium](https://www.argentinagateway.org/lithium.html)
+- [Copper](https://www.argentinagateway.org/copper.html)
+
+## Products and methodology
+
+- [AG Radar](https://www.argentinagateway.org/radar.html): project and procurement signals.
+- [AG Network](https://www.argentinagateway.org/network.html): operators, contractors and institutions.
+- [Methodology](https://www.argentinagateway.org/methodology.html)
+- [About](https://www.argentinagateway.org/about.html)
