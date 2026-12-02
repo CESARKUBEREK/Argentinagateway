@@ -1,0 +1,133 @@
+{
+  "edition": {
+    "label": "Vol. 2 · July 2026",
+    "as_of": null,
+    "outlook_url": "outlook.html"
+  },
+  "macro": {
+    "embi_bps": 406,
+    "embi_trend": "down",
+    "sp_rating": "B−",
+    "sp_trend": "up",
+    "cpi_may": "2.1%",
+    "gdp_2026": "3.0–3.2%",
+    "fx_rem": "$1,482/USD",
+    "bcra_reserves": null
+  },
+  "aiem": {
+    "score": 83,
+    "dimensions": [
+      {
+        "name": "Resource Potential",
+        "weight": 20,
+        "score": 9.5
+      },
+      {
+        "name": "Regulatory Certainty",
+        "weight": 20,
+        "score": 9.0
+      },
+      {
+        "name": "Procurement Activity",
+        "weight": 15,
+        "score": 8.2
+      },
+      {
+        "name": "Capital Availability",
+        "weight": 15,
+        "score": 8.3
+      },
+      {
+        "name": "Political Stability",
+        "weight": 15,
+        "score": 6.4
+      },
+      {
+        "name": "Infra Readiness",
+        "weight": 15,
+        "score": 8.0
+      }
+    ],
+    "band": "ENTER NOW",
+    "band_color": "#1f7a4d",
+    "methodology_url": "knowledge.html#aiem-methodology"
+  },
+  "pipeline": {
+    "total_usd_b": null,
+    "total_projects": null,
+    "rigi_approved": 20,
+    "rigi_under_review": 21,
+    "mining_share_pct": null,
+    "oil_gas_share_pct": null,
+    "other_share_pct": null,
+    "mining_usd_b": 135.0,
+    "oil_gas_usd_b": 25.3,
+    "mining_projects_approved": 10,
+    "first_lng_shipment": "Jun 2027",
+    "first_lng_project": "San Matías Pipeline"
+  },
+  "opportunity_scores": [
+    {
+      "sector": "LNG Export",
+      "score": 95,
+      "delta": 0,
+      "window": "3"
+    },
+    {
+      "sector": "Lithium",
+      "score": 88,
+      "delta": 0,
+      "window": "1"
+    },
+    {
+      "sector": "Oil Export Logistics",
+      "score": 82,
+      "delta": 0,
+      "window": "1"
+    },
+    {
+      "sector": "Port Infrastructure",
+      "score": 81,
+      "delta": 0,
+      "window": "2"
+    },
+    {
+      "sector": "Copper",
+      "score": 74,
+      "delta": 0,
+      "window": "2"
+    },
+    {
+      "sector": "Nuclear SMR",
+      "score": 58,
+      "delta": 0,
+      "window": "0"
+    }
+  ],
+  "heatmap": [
+    {
+      "province": "Neuquén",
+      "energy": 31.3,
+      "mining": null,
+      "infra": null
+    },
+    {
+      "province": "Río Negro",
+      "energy": 2.5,
+      "mining": null,
+      "infra": null
+    },
+    {
+      "province": "Salta",
+      "energy": null,
+      "mining": 2.7,
+      "infra": null
+    },
+    {
+      "province": "San Juan",
+      "energy": null,
+      "mining": 2.7,
+      "infra": null
+    }
+  ]
+}
